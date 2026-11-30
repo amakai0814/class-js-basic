@@ -82,21 +82,15 @@ const remainingCount = document.getElementById('remaining-count');
 const presenterBtn = document.getElementById('presenter-btn');
 
 const members = ['佐藤さん', '鈴木さん', '高橋さん', '田中さん'];
-remainingCount.textContent = `残りの候補：${members.length}人`;
 
 presenterBtn.addEventListener('click', () => {
-    if (members.length > 0) {
-        const randomIndex = Math.floor(Math.random() * members.length);
+    const randomIndex = Math.floor(Math.random() * members.length);
+    const picked = members.splice(randomIndex, 1)[0];
+    presenterResult.textContent = picked;
+    remainingCount.textContent = `残りの候補：${members.length}人`;
 
-        const selected = members.splice(randomIndex, 1)[0];
-
-        presenterResult.textContent = selected;
-
-        if (members.length > 0) {
-            remainingCount.textContent = `残りの候補：${members.length}人`;
-        } else {
-            remainingCount.textContent = '全員の発表順が決まりました。お疲れ様でした。';
-            presenterBtn.setAttribute('disabled', 'true');
-        }
+    if (members.length === 0) {
+        remainingCount.textContent = '全員の発表順が決まりました。お疲れ様でした。';
+        presenterBtn.setAttribute('disabled', 'true');
     }
 });

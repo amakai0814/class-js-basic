@@ -20,3 +20,29 @@ const locations = [
     'アイスランド / ヴァトナヨークトル氷河',
     'スイス / ベルナー・オーバーラント'
 ];
+
+const heroHeader = document.getElementById('hero-header');
+const heroTitle = document.getElementById('hero-title');
+const heroLocation = document.getElementById('hero-location');
+const changeBgBtn = document.getElementById('change-bg-btn');
+
+let lastIndex = -1;
+
+lastIndex = Math.floor(Math.random() * imageUrls.length);
+heroHeader.style.backgroundImage = `url("${imageUrls[lastIndex]}")`;
+heroTitle.textContent = titles[lastIndex];
+heroLocation.textContent = locations[lastIndex];
+
+changeBgBtn.addEventListener('click', () => {
+    let newIndex = Math.floor(Math.random() * imageUrls.length);
+
+    while (newIndex === lastIndex) {
+        newIndex = Math.floor(Math.random() * imageUrls.length);
+    }
+
+    heroHeader.style.backgroundImage = `url("${imageUrls[newIndex]}")`;
+    heroTitle.textContent = titles[newIndex];
+    heroLocation.textContent = locations[newIndex];
+
+    lastIndex = newIndex;
+});

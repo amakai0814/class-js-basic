@@ -64,3 +64,20 @@ closeModalBtn.addEventListener('click', () => {
 modalOverlay.addEventListener('click', () => {
     closeDetailModal();
 });
+
+/*
+for (let i = 0; i < gadgetBtns.length; i++) {
+  gadgetBtns[i].textContent = gadgetTitles[i];
+}
+
+const tabGroup = document.querySelector('.tab-group');
+let tabGroupInner = '';
+
+for (let i = 0; i < gadgetTitles.length; i++) {
+    tabGroupInner += `<button type="button" class="gadget-btn">${gadgetTitles[i]}</button>`
+}
+tabGroup.innerHTML = tabGroupInner;
+
+// 生成してから要素を取得する
+const gadgetBtns = document.querySelectorAll('.gadget-btn');
+*/
